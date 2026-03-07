@@ -1,0 +1,20 @@
+{
+  "name": "start-media-convert-job",
+  "version": "1.0.0",
+  "description": "Lambda function for triggering media convert job to transcode uploaded videos",
+  "main": "index.mjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "mediaconvert",
+    "aws",
+    "transcoding"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-mediaconvert": "^3.1004.0",
+    "dotenv": "^17.3.1"
+  }
+}
