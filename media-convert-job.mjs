@@ -1,4 +1,4 @@
-export default mediaConvertJob = {
+const mediaConvertJob = {
   TimecodeConfig: {
     Source: "ZEROBASED",
   },
@@ -50,3 +50,5 @@ export default mediaConvertJob = {
     },
   ],
 };
+
+export default mediaConvertJob;

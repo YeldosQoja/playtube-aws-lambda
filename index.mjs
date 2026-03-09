@@ -27,13 +27,12 @@ export const handler = async (event) => {
       throw new Error("Couldn't access transcoding job configs!");
     }
 
-    const settings = JSON.parse(mediaConvertJobSettings);
-    settings.Inputs[0].FileInput = `s3://${bucket}/${input}`;
-    settings.OutputGroups[0].OutputGroupSettings.HlsGroupSettings.Destination = `s3://${bucket}/${destination}`;
+    mediaConvertJobSettings.Inputs[0].FileInput = `s3://${bucket}/${input}`;
+    mediaConvertJobSettings.OutputGroups[0].OutputGroupSettings.HlsGroupSettings.Destination = `s3://${bucket}/${destination}`;
 
     const jobCommand = new CreateJobCommand({
       Role: role,
-      Settings: settings,
+      Settings: mediaConvertJobSettings,
     });
 
     const response = await mediaConvertClient.send(jobCommand);
